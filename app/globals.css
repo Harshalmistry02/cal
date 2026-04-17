@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+/* ─── Font imports ─────────────────────────────────────────────────────────── */
+@import "@fontsource/cal-sans";
+
+@theme {
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cal Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ─── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --rc-page-bg: #ffffff;
+  --rc-surface: #ffffff;
+  --rc-surface-muted: #f5f5f5;
+  --rc-surface-soft: #fafafa;
+
+  /* Borders — ring-shadow based, colour token kept for legacy selectors */
+  --rc-border: rgba(34, 42, 53, 0.10);
+
+  /* Text */
+  --rc-heading: #242424;
+  --rc-subheading: #111111;
+  --rc-body: #242424;
+  --rc-meta: #898989;
+  --rc-meta-muted: #b0b0b0;
+  --rc-card-title: #242424;
+
+  /* No brand colour — monochrome philosophy */
+  --rc-primary: #242424;
+  --rc-primary-hover: #111111;
+  --rc-link: #0099ff;
+  --rc-focus: rgba(59, 130, 246, 0.50);
+
+  /* Semantic — kept neutral/grayscale as per design */
+  --rc-success: #242424;
+  --rc-warning: #242424;
+  --rc-danger: #111111;
+  --rc-danger-hover: #000000;
+
+  /* Soft tints (monochrome) */
+  --rc-primary-soft: rgba(34, 42, 53, 0.06);
+  --rc-success-soft: rgba(34, 42, 53, 0.06);
+  --rc-warning-soft: rgba(34, 42, 53, 0.06);
+  --rc-danger-soft: rgba(34, 42, 53, 0.06);
+
+  /* On accents */
+  --rc-on-accent: #ffffff;
+  --rc-on-accent-muted: rgba(255, 255, 255, 0.80);
+
+  /* ── Shadow / elevation system (Cal.com multi-layer technique) ──── */
+  /* Level 1 — inset / pressed wells                                    */
+  --rc-shadow-inset: rgba(0, 0, 0, 0.16) 0px 1px 2px 0px inset;
+  /* Level 2 — card workhorse: ring + soft ambient + contact           */
+  --rc-shadow-card: rgba(19, 19, 22, 0.70) 0px 1px 5px -4px,
+                    rgba(34, 42, 53, 0.08) 0px 0px 0px 1px,
+                    rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  /* Level 3 — alt card (no ring)                                       */
+  --rc-shadow-card-alt: rgba(36, 36, 36, 0.70) 0px 1px 5px -4px,
+                         rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
+  /* Level 4 — button inset highlight (3-D bevel)                      */
+  --rc-shadow-btn-highlight: rgba(255, 255, 255, 0.15) 0px 2px 0px inset;
+  /* Level 5 — ambient only                                             */
+  --rc-shadow-ambient: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+
+  /* Subject colours — kept for data-viz; desaturated from original */
+  --rc-subject-math:      #4f46e5;
+  --rc-subject-physics:   #0891b2;
+  --rc-subject-chemistry: #d97706;
+  --rc-subject-biology:   #059669;
+  --rc-subject-english:   #7c3aed;
+
+  /* Overlay */
+  --rc-overlay: rgba(17, 17, 17, 0.50);
+  --rc-skeleton-highlight: rgba(0, 0, 0, 0.04);
+  --rc-transition: 150ms ease;
+}
+
+/* ─── Base layer ───────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Remove Tailwind default border colour override */
+  * {
+    border-color: var(--rc-border);
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--rc-page-bg);
+    color: var(--rc-body);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.60;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+
+  /* Focus ring — accessible but invisible in pointer interaction */
+  :focus-visible {
+    outline: 2px solid var(--rc-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Headings always use primary text colour */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--rc-heading);
+    margin: 0;
+    letter-spacing: 0px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:where([href]):hover {
+    color: var(--rc-subheading);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  ::selection {
+    background: rgba(34, 42, 53, 0.10);
+    color: var(--rc-heading);
+  }
+
+  /* Scrollbar — minimal on supported browsers */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(34, 42, 53, 0.15);
+    border-radius: 9999px;
+  }
+}
+
+/* ─── Component layer ─────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Typography ── */
+  .rc-display {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-section-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-feature-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.30;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-page-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.30;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-section-heading {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.20;
+    letter-spacing: 0.2px; /* positive spacing < 24px */
+    color: var(--rc-heading);
+  }
+
+  .rc-body-text {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.50;
+    letter-spacing: -0.2px;
+    color: var(--rc-meta);
+  }
+
+  .rc-body-lg {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.30;
+    letter-spacing: -0.2px;
+    color: var(--rc-meta);
+  }
+
+  .rc-caption {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: 0px;
+    color: var(--rc-meta);
+  }
+
+  .rc-micro {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.00;
+    letter-spacing: 0px;
+    color: var(--rc-meta);
+  }
+
+  .rc-label {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.00;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+  }
+
+  .rc-code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.00;
+    letter-spacing: 0px;
+  }
+
+  /* ── Card ── */
+  .rc-card {
+    background: var(--rc-surface);
+    border-radius: 12px;
+    box-shadow: var(--rc-shadow-card);
+    transition: box-shadow var(--rc-transition), transform var(--rc-transition);
+  }
+
+  .rc-card-clickable {
+    cursor: pointer;
+  }
+
+  .rc-card-clickable:hover {
+    box-shadow: rgba(19, 19, 22, 0.10) 0px 2px 8px -2px,
+                rgba(34, 42, 53, 0.10) 0px 0px 0px 1px,
+                rgba(34, 42, 53, 0.07) 0px 6px 12px 0px;
+    transform: translateY(-1px);
+  }
+
+  /* ── Buttons ── */
+  .rc-btn {
+    height: 40px;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+      background-color var(--rc-transition),
+      opacity var(--rc-transition),
+      transform var(--rc-transition),
+      box-shadow var(--rc-transition);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .rc-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Dark primary — charcoal on white */
+  .rc-btn-primary {
+    background: var(--rc-heading);
+    color: var(--rc-on-accent);
+    box-shadow: var(--rc-shadow-btn-highlight);
+  }
+
+  .rc-btn-primary:hover {
+    opacity: 0.80;
+  }
+
+  /* Ghost / outline */
+  .rc-btn-ghost {
+    background: var(--rc-surface);
+    color: var(--rc-heading);
+    box-shadow: var(--rc-shadow-card);
+  }
+
+  .rc-btn-ghost:hover {
+    background: var(--rc-surface-muted);
+  }
+
+  /* Danger */
+  .rc-btn-danger {
+    background: #111111;
+    color: var(--rc-on-accent);
+  }
+
+  .rc-btn-danger:hover {
+    background: #000000;
+  }
+
+  /* ── Badges ── */
+  .rc-badge {
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    line-height: 1.50;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0px;
+  }
+
+  .rc-badge-info {
+    background: var(--rc-primary-soft);
+    color: var(--rc-heading);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+  }
+
+  .rc-badge-success {
+    background: var(--rc-surface-muted);
+    color: var(--rc-subheading);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+  }
+
+  .rc-badge-warning {
+    background: var(--rc-surface-muted);
+    color: var(--rc-subheading);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+  }
+
+  .rc-badge-danger {
+    background: var(--rc-surface-muted);
+    color: var(--rc-heading);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+  }
+
+  .rc-badge-muted {
+    background: var(--rc-surface-muted);
+    color: var(--rc-meta);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+  }
+
+  /* ── Inputs ── */
+  .rc-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--rc-surface);
+    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px,
+                rgba(0, 0, 0, 0.04) 0px 1px 3px 0px;
+    padding: 0 12px;
+    color: var(--rc-heading);
+    font-size: 14px;
+    font-family: var(--font-body);
+    border: none;
+    transition:
+      box-shadow var(--rc-transition),
+      background-color var(--rc-transition);
+  }
+
+  .rc-input::placeholder {
+    color: var(--rc-meta-muted);
+  }
+
+  .rc-input:focus {
+    outline: none;
+    box-shadow: rgba(34, 42, 53, 0.12) 0px 0px 0px 1px,
+                var(--rc-focus) 0px 0px 0px 3px;
+  }
+
+  /* ── Skeleton ── */
+  .rc-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--rc-surface-muted);
+  }
+
+  .rc-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--rc-skeleton-highlight),
+      transparent
+    );
+    animation: rc-shimmer 1.6s infinite;
+  }
+
+  /* ── Divider ── */
+  .rc-divider {
+    height: 1px;
+    background: rgba(34, 42, 53, 0.08);
+    border: none;
+    margin: 0;
+  }
+}
+
+/* ─── Utility layer ───────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Safe area for bottom-nav on mobile */
+  .rc-mobile-safe {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .rc-transition {
+    transition: all var(--rc-transition);
+  }
+
+  /* Kicker / eyebrow label */
+  .rc-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.50;
+    color: var(--rc-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  /* Section vertical spacing */
+  .rc-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  /* Content container */
+  .rc-container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Subject colour utilities (data-vis only) */
+  .rc-subject-math      { color: var(--rc-subject-math); }
+  .rc-subject-physics   { color: var(--rc-subject-physics); }
+  .rc-subject-chemistry { color: var(--rc-subject-chemistry); }
+  .rc-subject-biology   { color: var(--rc-subject-biology); }
+  .rc-subject-english   { color: var(--rc-subject-english); }
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes rc-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes rc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rc-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Reduced-motion overrides ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

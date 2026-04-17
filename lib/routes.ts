@@ -1,0 +1,20 @@
+export const appRoutes = {
+  home: '/',
+  login: '/login',
+  student: {
+    root: '/student',
+    dashboard: '/student/dashboard',
+    batch: '/student/batch',
+    subjects: '/student/subjects',
+    syllabus: '/student/syllabus',
+    notes: '/student/notes',
+    doubts: '/student/doubts',
+    doubtsHistory: '/student/doubts/history',
+    attendance: '/student/attendance',
+    tests: '/student/tests',
+    homework: '/student/homework',
+    fees: '/student/fees',
+    timetable: '/student/timetable',
+    notices: '/student/notices',
+  },
+} as const;
