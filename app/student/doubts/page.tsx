@@ -39,9 +39,9 @@ export default function StudentDoubtsPage() {
         <CardHeader className='space-y-3 border-b border-[var(--rc-border)]'>
           <CardTitle>Topic Filters</CardTitle>
           <div className='grid gap-2 md:grid-cols-3'>
-            <Input readOnly value={data.filters.subject} />
-            <Input readOnly value={data.filters.chapter} />
-            <Input readOnly value={data.filters.topic} />
+            <Input readOnly value={data.filters.subject} aria-label='Selected subject filter' />
+            <Input readOnly value={data.filters.chapter} aria-label='Selected chapter filter' />
+            <Input readOnly value={data.filters.topic} aria-label='Selected topic filter' />
           </div>
         </CardHeader>
         <CardContent className='space-y-4 p-5'>
@@ -78,6 +78,7 @@ export default function StudentDoubtsPage() {
 
           <div className='rounded-[10px] border border-[var(--rc-border)] bg-[var(--rc-surface-soft)] p-3 focus-within:border-[var(--rc-primary)] focus-within:ring-2 focus-within:ring-[var(--rc-primary-soft)]'>
             <Textarea
+              aria-label='Academic doubt'
               placeholder='Type your academic doubt here...'
               className='min-h-[90px] border-0 bg-transparent p-0 focus:bg-transparent focus:shadow-none'
             />

@@ -41,21 +41,21 @@ export default function StudentSubjectsPage() {
             </CardHeader>
             <CardContent className='space-y-4'>
               <div className='grid gap-3 text-xs text-[var(--rc-meta)] md:grid-cols-3'>
-                <div className='rounded-[8px] border border-[var(--rc-border)] p-2'>
+                <div className='rounded-[8px] p-2 [box-shadow:var(--rc-ring)_0px_0px_0px_1px]'>
                   <p className='mb-1 inline-flex items-center gap-1 font-medium'>
                     <UserRound className='h-3.5 w-3.5' />
                     Mentor
                   </p>
                   <p className='text-[var(--rc-body)]'>{item.mentor}</p>
                 </div>
-                <div className='rounded-[8px] border border-[var(--rc-border)] p-2'>
+                <div className='rounded-[8px] p-2 [box-shadow:var(--rc-ring)_0px_0px_0px_1px]'>
                   <p className='mb-1 inline-flex items-center gap-1 font-medium'>
                     <BookOpenText className='h-3.5 w-3.5' />
                     Attendance
                   </p>
                   <p className='text-[var(--rc-body)]'>{item.attendance}%</p>
                 </div>
-                <div className='rounded-[8px] border border-[var(--rc-border)] p-2'>
+                <div className='rounded-[8px] p-2 [box-shadow:var(--rc-ring)_0px_0px_0px_1px]'>
                   <p className='mb-1 inline-flex items-center gap-1 font-medium'>
                     <BarChart3 className='h-3.5 w-3.5' />
                     Test Avg
