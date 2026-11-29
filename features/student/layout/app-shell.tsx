@@ -78,7 +78,7 @@ function SideNav({
   return (
     <aside
       className={cn(
-        'rc-sidebar-edge flex h-full min-w-0 flex-col overflow-hidden bg-[var(--rc-surface)] px-3 py-4 text-[var(--rc-heading)]',
+        'rc-sidebar-edge flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--rc-surface)] px-3 py-4 text-[var(--rc-heading)]',
         className,
       )}
     >
@@ -133,7 +133,7 @@ function SideNav({
       {/* Nav links */}
       <TooltipProvider delayDuration={180} skipDelayDuration={100}>
         <nav
-          className='mt-6 min-w-0 flex-1 space-y-1 overflow-x-hidden overflow-y-auto pr-1'
+          className='mt-6 min-h-0 min-w-0 flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto pr-1'
           aria-label='Student portal navigation'
         >
           {items.map((item, index) => {
@@ -148,7 +148,7 @@ function SideNav({
                 title={!expanded ? item.label : undefined}
                 className={cn(
                   'relative flex items-center rounded-[8px] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rc-surface)]',
-                  expanded ? 'h-9 justify-start gap-3 px-3' : 'mx-auto h-10 w-10 justify-center',
+                  expanded ? 'h-9 justify-start gap-3 px-3' : 'mx-auto h-8 w-8 justify-center',
                   active
                     ? 'bg-[var(--rc-surface-muted)] text-[var(--rc-heading)]'
                     : 'text-[var(--rc-meta)] hover:bg-[var(--rc-surface-muted)] hover:text-[var(--rc-heading)]',
@@ -159,11 +159,14 @@ function SideNav({
                 {active && (
                   <span
                     key={`indicator-${pathname}`}
-                    className='absolute left-0 top-1/2 h-4 -translate-y-1/2 animate-[rc-indicator-grow_0.35s_ease-out_both] rounded-r-full bg-[var(--rc-heading)]'
+                    className={cn(
+                      'absolute left-0 top-1/2 -translate-y-1/2 animate-[rc-indicator-grow_0.35s_ease-out_both] rounded-r-full bg-[var(--rc-heading)]',
+                      expanded ? 'h-4' : 'h-3',
+                    )}
                     aria-hidden='true'
                   />
                 )}
-                <Icon className='h-4 w-4 shrink-0' aria-hidden='true' />
+                <Icon className={cn('shrink-0', expanded ? 'h-4 w-4' : 'h-3.5 w-3.5')} aria-hidden='true' />
                 <span className={cn(textRevealClass, !expanded && 'hidden')}>{item.label}</span>
               </Link>
             );
