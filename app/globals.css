@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
-/* ─── Font imports ─────────────────────────────────────────────────────────── */
-@import "@fontsource/cal-sans";
-
 @theme {
   --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Cal Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cal-sans), "Cal Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
@@ -15,6 +12,7 @@
      network fetch for Google Fonts. Cal Sans is bundled locally below; Inter
      falls back to the platform UI face when it is not installed. */
   --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-cal-sans: "Cal Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Surfaces */
   --rc-page-bg: #ffffff;
@@ -672,34 +670,6 @@
     background: var(--rc-border);
     border: none;
     margin: 0;
-  }
-
-  /* ── Tooltip (CSS, no extra dependency) ── */
-  .rc-tooltip {
-    position: absolute;
-    left: calc(100% + 10px);
-    top: 50%;
-    z-index: 60;
-    transform: translateY(-50%) translateX(-4px);
-    opacity: 0;
-    pointer-events: none;
-    white-space: nowrap;
-    border-radius: 6px;
-    background: var(--rc-heading);
-    color: var(--rc-page-bg);
-    padding: 5px 8px;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.2;
-    box-shadow: var(--rc-shadow-tooltip);
-    transition: opacity var(--rc-transition), transform var(--rc-transition);
-  }
-
-  .rc-tooltip-trigger:hover .rc-tooltip,
-  .rc-tooltip-trigger:focus-visible .rc-tooltip {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
   }
 
   /* ── Notification dot ── */

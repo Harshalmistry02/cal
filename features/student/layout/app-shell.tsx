@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Bell, ChevronLeft, ChevronRight, Menu, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   Sheet,
   SheetContent,
@@ -77,7 +78,7 @@ function SideNav({
   return (
     <aside
       className={cn(
-        'rc-sidebar-edge flex h-full flex-col bg-[var(--rc-surface)] px-3 py-4 text-[var(--rc-heading)]',
+        'rc-sidebar-edge flex h-full min-w-0 flex-col overflow-hidden bg-[var(--rc-surface)] px-3 py-4 text-[var(--rc-heading)]',
         className,
       )}
     >
@@ -130,47 +131,54 @@ function SideNav({
       </div>
 
       {/* Nav links */}
-      <nav className='mt-6 flex-1 space-y-1 overflow-y-auto pr-1' aria-label='Student portal navigation'>
-        {items.map((item, index) => {
-          const active = isActivePath(pathname, item.href);
-          const Icon = item.icon;
+      <TooltipProvider delayDuration={180} skipDelayDuration={100}>
+        <nav
+          className='mt-6 min-w-0 flex-1 space-y-1 overflow-x-hidden overflow-y-auto pr-1'
+          aria-label='Student portal navigation'
+        >
+          {items.map((item, index) => {
+            const active = isActivePath(pathname, item.href);
+            const Icon = item.icon;
+            const link = (
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={active ? 'page' : undefined}
+                aria-label={expanded ? undefined : item.label}
+                title={!expanded ? item.label : undefined}
+                className={cn(
+                  'relative flex items-center rounded-[8px] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rc-surface)]',
+                  expanded ? 'h-9 justify-start gap-3 px-3' : 'mx-auto h-10 w-10 justify-center',
+                  active
+                    ? 'bg-[var(--rc-surface-muted)] text-[var(--rc-heading)]'
+                    : 'text-[var(--rc-meta)] hover:bg-[var(--rc-surface-muted)] hover:text-[var(--rc-heading)]',
+                  expanded && 'animate-[rc-fade-up_0.3s_ease_both]',
+                )}
+                style={expanded ? { animationDelay: `${index * 20}ms` } : undefined}
+              >
+                {active && (
+                  <span
+                    key={`indicator-${pathname}`}
+                    className='absolute left-0 top-1/2 h-4 -translate-y-1/2 animate-[rc-indicator-grow_0.35s_ease-out_both] rounded-r-full bg-[var(--rc-heading)]'
+                    aria-hidden='true'
+                  />
+                )}
+                <Icon className='h-4 w-4 shrink-0' aria-hidden='true' />
+                <span className={cn(textRevealClass, !expanded && 'hidden')}>{item.label}</span>
+              </Link>
+            );
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              aria-current={active ? 'page' : undefined}
-              aria-label={expanded ? undefined : item.label}
-              title={!expanded ? item.label : undefined}
-              className={cn(
-                'rc-tooltip-trigger relative flex items-center rounded-[8px] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rc-surface)]',
-                expanded ? 'h-9 justify-start gap-3 px-3' : 'mx-auto h-10 w-10 justify-center',
-                active
-                  ? 'bg-[var(--rc-surface-muted)] text-[var(--rc-heading)]'
-                  : 'text-[var(--rc-meta)] hover:bg-[var(--rc-surface-muted)] hover:text-[var(--rc-heading)]',
-                expanded && 'animate-[rc-fade-up_0.3s_ease_both]',
-              )}
-              style={expanded ? { animationDelay: `${index * 20}ms` } : undefined}
-            >
-              {active && (
-                <span
-                  key={`indicator-${pathname}`}
-                  className='absolute left-0 top-1/2 h-4 -translate-y-1/2 animate-[rc-indicator-grow_0.35s_ease-out_both] rounded-r-full bg-[var(--rc-heading)]'
-                  aria-hidden='true'
-                />
-              )}
-              <Icon className='h-4 w-4 shrink-0' aria-hidden='true' />
-              <span className={cn(textRevealClass, !expanded && 'hidden')}>{item.label}</span>
-              {!expanded ? (
-                <span className='rc-tooltip' aria-hidden='true'>
-                  {item.label}
-                </span>
-              ) : null}
-            </Link>
-          );
-        })}
-      </nav>
+            return expanded ? (
+              <React.Fragment key={item.href}>{link}</React.Fragment>
+            ) : (
+              <Tooltip key={item.href}>
+                <TooltipTrigger asChild>{link}</TooltipTrigger>
+                <TooltipContent side='right'>{item.label}</TooltipContent>
+              </Tooltip>
+            );
+          })}
+        </nav>
+      </TooltipProvider>
 
       {/* User profile */}
       <div
@@ -219,7 +227,7 @@ export default function AppShell({ children }: AppShellProps) {
       {/* ── Desktop sidebar ──────────────────────────────────── */}
       <aside
         className={cn(
-          'fixed left-0 top-0 z-50 hidden h-screen transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:block',
+          'fixed left-0 top-0 z-50 hidden h-screen overflow-hidden transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:block',
           desktopNavWidth,
         )}
         onMouseEnter={() => setIsDesktopNavHovered(true)}

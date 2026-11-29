@@ -83,7 +83,11 @@ export default function StudentNotesPage() {
         ) : (
           <>
             <Card className='hidden md:block'>
-              <Table containerClassName='max-h-[460px] overflow-y-auto' ariaLabel='Notes archive'>
+              <Table
+                containerClassName='max-h-[460px] overflow-y-auto'
+                ariaLabel='Notes archive'
+                keyboardNavigation
+              >
                 <TableHeader className='sticky top-0 z-10 bg-[var(--rc-surface)]'>
                   <TableRow>
                     <TableHead>Document</TableHead>

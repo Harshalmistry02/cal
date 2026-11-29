@@ -156,7 +156,11 @@ export default function StudentFeesPage() {
           </CardHeader>
           <CardContent className='space-y-3 p-0'>
             <div className='hidden md:block'>
-              <Table containerClassName='max-h-[340px] overflow-y-auto' ariaLabel='Payment history'>
+              <Table
+                containerClassName='max-h-[340px] overflow-y-auto'
+                ariaLabel='Payment history'
+                keyboardNavigation
+              >
                 <TableHeader className='sticky top-0 z-10 bg-[var(--rc-surface)]'>
                   <TableRow>
                     <TableHead>Ref / Date</TableHead>

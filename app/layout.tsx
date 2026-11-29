@@ -1,8 +1,29 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { WebVitals } from '@/components/analytics/web-vitals';
 import { absoluteUrl, siteConfig } from '@/lib/site-config';
 import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
+
+const inter = localFont({
+  src: [
+    { path: '../node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: '../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: true,
+});
+
+const calSans = localFont({
+  src: '../node_modules/@fontsource/cal-sans/files/cal-sans-latin-400-normal.woff2',
+  variable: '--font-cal-sans',
+  display: 'swap',
+  preload: true,
+});
 
 const socialImage = absoluteUrl(siteConfig.ogImagePath);
 
@@ -65,7 +86,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className='font-body'>
+      <body className={`${inter.variable} ${calSans.variable} font-body`}>
         <a
           href='#main-content'
           className='sr-only fixed left-4 top-4 z-[100] rounded-[8px] bg-[var(--rc-brand-bg)] px-4 py-3 text-sm font-semibold text-[var(--rc-brand-fg)] shadow-[var(--rc-shadow-card)] focus:not-sr-only focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rc-page-bg)]'
