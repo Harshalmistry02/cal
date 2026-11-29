@@ -18,7 +18,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      'fixed inset-0 z-50 bg-[var(--rc-overlay)] data-[state=open]:animate-in data-[state=closed]:animate-out',
+      'fixed inset-0 z-50 bg-[var(--rc-overlay)] data-[state=open]:animate-[rc-overlay-in_0.2s_ease-out] data-[state=closed]:animate-[rc-overlay-out_0.2s_ease-in]',
       className,
     )}
     {...props}
@@ -28,14 +28,16 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  'fixed z-50 border-[var(--rc-border)] bg-[var(--rc-surface)] p-6 text-[var(--rc-body)] shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out',
+  'fixed z-50 border-0 bg-[var(--rc-surface)] p-6 text-[var(--rc-body)] shadow-[var(--rc-shadow-card-hover)]',
   {
     variants: {
       side: {
-        top: 'inset-x-0 top-0 border-b',
-        bottom: 'inset-x-0 bottom-0 border-t',
-        left: 'inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm',
-        right: 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
+        top: 'inset-x-0 top-0 data-[state=open]:animate-[rc-fade-in_0.2s_ease-out] data-[state=closed]:animate-[rc-fade-in_0.2s_ease-in_reverse]',
+        bottom:
+          'inset-x-0 bottom-0 data-[state=open]:animate-[rc-fade-in_0.2s_ease-out] data-[state=closed]:animate-[rc-fade-in_0.2s_ease-in_reverse]',
+        left: 'inset-y-0 left-0 h-full w-3/4 sm:max-w-sm data-[state=open]:animate-[rc-sheet-in-left_0.3s_cubic-bezier(0.22,1,0.36,1)] data-[state=closed]:animate-[rc-sheet-out-left_0.2s_ease-in]',
+        right:
+          'inset-y-0 right-0 h-full w-3/4 sm:max-w-sm data-[state=open]:animate-[rc-sheet-in-right_0.3s_cubic-bezier(0.22,1,0.36,1)] data-[state=closed]:animate-[rc-sheet-out-right_0.2s_ease-in]',
       },
     },
     defaultVariants: {
@@ -54,9 +56,9 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
       <SheetOverlay />
       <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
         {children}
-        <SheetPrimitive.Close className='absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--rc-primary)] focus:ring-offset-2 focus:ring-offset-[var(--rc-surface)] disabled:pointer-events-none'>
-          <X className='h-4 w-4' />
-          <span className='sr-only'>Close</span>
+        <SheetPrimitive.Close className='absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-[8px] opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] disabled:pointer-events-none md:h-9 md:w-9'>
+          <X className='h-4 w-4' aria-hidden='true' />
+          <span className='sr-only'>Close navigation</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>

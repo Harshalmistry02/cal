@@ -37,7 +37,7 @@ export const studentNavItems: NavItem[] = [
   { label: 'Attendance', href: appRoutes.student.attendance, icon: CalendarCheck2 },
   { label: 'Tests', href: appRoutes.student.tests, icon: FileText },
   { label: 'Homework', href: appRoutes.student.homework, icon: UserSquare2 },
-  { label: 'Fee', href: appRoutes.student.fees, icon: CreditCard },
+  { label: 'Fees', href: appRoutes.student.fees, icon: CreditCard },
   { label: 'Timetable', href: appRoutes.student.timetable, icon: CalendarDays },
   { label: 'Notices', href: appRoutes.student.notices, icon: Bell },
 ];
@@ -46,8 +46,8 @@ export const studentBottomNavItems: NavItem[] = [
   { label: 'Home', href: appRoutes.student.dashboard, icon: LayoutDashboard },
   { label: 'Doubts', href: appRoutes.student.doubts, icon: Brain },
   { label: 'Tests', href: appRoutes.student.tests, icon: FileText },
-  { label: 'Fee', href: appRoutes.student.fees, icon: CreditCard },
-  { label: 'More', href: appRoutes.student.subjects, icon: BookOpen },
+  { label: 'Fees', href: appRoutes.student.fees, icon: CreditCard },
+  { label: 'Subjects', href: appRoutes.student.subjects, icon: BookOpen },
 ];
 
 export const platformBrand = {

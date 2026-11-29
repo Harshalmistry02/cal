@@ -4,34 +4,43 @@
 @import "@fontsource/cal-sans";
 
 @theme {
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Cal Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cal Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
 /* ─── Design tokens ────────────────────────────────────────────────────────── */
 :root {
+  /* Keep typography self-contained so production builds do not depend on a
+     network fetch for Google Fonts. Cal Sans is bundled locally below; Inter
+     falls back to the platform UI face when it is not installed. */
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
   /* Surfaces */
   --rc-page-bg: #ffffff;
   --rc-surface: #ffffff;
   --rc-surface-muted: #f5f5f5;
   --rc-surface-soft: #fafafa;
+  --rc-topbar-bg: rgba(255, 255, 255, 0.92);
 
-  /* Borders — ring-shadow based, colour token kept for legacy selectors */
+  /* Borders / rings — ring-shadow based */
   --rc-border: rgba(34, 42, 53, 0.10);
+  --rc-ring: rgba(34, 42, 53, 0.08);
+  --rc-ring-strong: rgba(34, 42, 53, 0.14);
 
   /* Text */
   --rc-heading: #242424;
   --rc-subheading: #111111;
   --rc-body: #242424;
-  --rc-meta: #898989;
-  --rc-meta-muted: #b0b0b0;
+  --rc-meta: #666666;
+  --rc-meta-muted: #767676;
   --rc-card-title: #242424;
 
   /* No brand colour — monochrome philosophy */
   --rc-primary: #242424;
   --rc-primary-hover: #111111;
-  --rc-link: #0099ff;
+  --rc-primary-fg: #ffffff;
+  --rc-link: #242424;
   --rc-focus: rgba(59, 130, 246, 0.50);
 
   /* Semantic — kept neutral/grayscale as per design */
@@ -43,12 +52,16 @@
   /* Soft tints (monochrome) */
   --rc-primary-soft: rgba(34, 42, 53, 0.06);
   --rc-success-soft: rgba(34, 42, 53, 0.06);
-  --rc-warning-soft: rgba(34, 42, 53, 0.06);
-  --rc-danger-soft: rgba(34, 42, 53, 0.06);
+  --rc-warning-soft: rgba(34, 42, 53, 0.05);
+  --rc-danger-soft: rgba(34, 42, 53, 0.04);
 
   /* On accents */
   --rc-on-accent: #ffffff;
   --rc-on-accent-muted: rgba(255, 255, 255, 0.80);
+
+  /* Brand mark (inverts in dark mode) */
+  --rc-brand-bg: #242424;
+  --rc-brand-fg: #ffffff;
 
   /* ── Shadow / elevation system (Cal.com multi-layer technique) ──── */
   /* Level 1 — inset / pressed wells                                    */
@@ -57,6 +70,10 @@
   --rc-shadow-card: rgba(19, 19, 22, 0.70) 0px 1px 5px -4px,
                     rgba(34, 42, 53, 0.08) 0px 0px 0px 1px,
                     rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  /* Level 2b — interactive card hover                                  */
+  --rc-shadow-card-hover: rgba(19, 19, 22, 0.12) 0px 2px 8px -2px,
+                          rgba(34, 42, 53, 0.12) 0px 0px 0px 1px,
+                          rgba(34, 42, 53, 0.07) 0px 6px 12px 0px;
   /* Level 3 — alt card (no ring)                                       */
   --rc-shadow-card-alt: rgba(36, 36, 36, 0.70) 0px 1px 5px -4px,
                          rgba(36, 36, 36, 0.05) 0px 4px 8px 0px;
@@ -64,8 +81,13 @@
   --rc-shadow-btn-highlight: rgba(255, 255, 255, 0.15) 0px 2px 0px inset;
   /* Level 5 — ambient only                                             */
   --rc-shadow-ambient: rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+  /* Structural edges                                                   */
+  --rc-shadow-topbar: 0px 1px 0px rgba(34, 42, 53, 0.08);
+  --rc-shadow-sidebar: 1px 0px 0px rgba(34, 42, 53, 0.08);
+  --rc-shadow-tooltip: rgba(19, 19, 22, 0.12) 0px 4px 12px -2px,
+                       rgba(34, 42, 53, 0.10) 0px 0px 0px 1px;
 
-  /* Subject colours — kept for data-viz; desaturated from original */
+  /* Subject colours — kept for data-viz only */
   --rc-subject-math:      #4f46e5;
   --rc-subject-physics:   #0891b2;
   --rc-subject-chemistry: #d97706;
@@ -75,7 +97,151 @@
   /* Overlay */
   --rc-overlay: rgba(17, 17, 17, 0.50);
   --rc-skeleton-highlight: rgba(0, 0, 0, 0.04);
+  --rc-selection: rgba(34, 42, 53, 0.10);
+  --rc-scrollbar: rgba(34, 42, 53, 0.15);
   --rc-transition: 150ms ease;
+}
+
+/* ─── Dark mode — explicit toggle ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  --rc-page-bg: #0a0a0a;
+  --rc-surface: #111111;
+  --rc-surface-muted: #1a1a1a;
+  --rc-surface-soft: #141414;
+  --rc-topbar-bg: rgba(10, 10, 10, 0.92);
+
+  --rc-border: rgba(255, 255, 255, 0.08);
+  --rc-ring: rgba(255, 255, 255, 0.08);
+  --rc-ring-strong: rgba(255, 255, 255, 0.16);
+
+  --rc-heading: #f5f5f5;
+  --rc-subheading: #e8e8e8;
+  --rc-body: #d4d4d4;
+  --rc-meta: #a3a3a3;
+  --rc-meta-muted: #8a8a8a;
+  --rc-card-title: #f5f5f5;
+
+  --rc-primary: #f5f5f5;
+  --rc-primary-hover: #ffffff;
+  --rc-primary-fg: #0a0a0a;
+  --rc-link: #f5f5f5;
+  --rc-focus: rgba(147, 197, 253, 0.55);
+
+  --rc-success: #f5f5f5;
+  --rc-warning: #d4d4d4;
+  --rc-danger: #f5f5f5;
+  --rc-danger-hover: #ffffff;
+
+  --rc-primary-soft: rgba(255, 255, 255, 0.06);
+  --rc-success-soft: rgba(255, 255, 255, 0.05);
+  --rc-warning-soft: rgba(255, 255, 255, 0.04);
+  --rc-danger-soft: rgba(255, 255, 255, 0.03);
+
+  --rc-on-accent: #0a0a0a;
+  --rc-on-accent-muted: rgba(10, 10, 10, 0.72);
+  --rc-brand-bg: #f5f5f5;
+  --rc-brand-fg: #0a0a0a;
+
+  --rc-shadow-inset: rgba(0, 0, 0, 0.40) 0px 1px 2px 0px inset;
+  --rc-shadow-card: rgba(0, 0, 0, 0.40) 0px 1px 5px -4px,
+                    rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
+                    rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+  --rc-shadow-card-hover: rgba(0, 0, 0, 0.48) 0px 2px 8px -2px,
+                          rgba(255, 255, 255, 0.14) 0px 0px 0px 1px,
+                          rgba(0, 0, 0, 0.40) 0px 6px 12px 0px;
+  --rc-shadow-card-alt: rgba(0, 0, 0, 0.40) 0px 1px 5px -4px,
+                         rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+  --rc-shadow-btn-highlight: rgba(0, 0, 0, 0.20) 0px 2px 0px inset;
+  --rc-shadow-ambient: rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+  --rc-shadow-topbar: 0px 1px 0px rgba(255, 255, 255, 0.08);
+  --rc-shadow-sidebar: 1px 0px 0px rgba(255, 255, 255, 0.08);
+  --rc-shadow-tooltip: rgba(0, 0, 0, 0.48) 0px 4px 12px -2px,
+                       rgba(255, 255, 255, 0.12) 0px 0px 0px 1px;
+
+  --rc-subject-math:      #818cf8;
+  --rc-subject-physics:   #22d3ee;
+  --rc-subject-chemistry: #fbbf24;
+  --rc-subject-biology:   #34d399;
+  --rc-subject-english:   #a78bfa;
+
+  --rc-overlay: rgba(0, 0, 0, 0.70);
+  --rc-skeleton-highlight: rgba(255, 255, 255, 0.04);
+  --rc-selection: rgba(255, 255, 255, 0.16);
+  --rc-scrollbar: rgba(255, 255, 255, 0.18);
+
+  color-scheme: dark;
+}
+
+/* ─── Dark mode — system preference (unless explicitly light) ─────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rc-page-bg: #0a0a0a;
+    --rc-surface: #111111;
+    --rc-surface-muted: #1a1a1a;
+    --rc-surface-soft: #141414;
+    --rc-topbar-bg: rgba(10, 10, 10, 0.92);
+
+    --rc-border: rgba(255, 255, 255, 0.08);
+    --rc-ring: rgba(255, 255, 255, 0.08);
+    --rc-ring-strong: rgba(255, 255, 255, 0.16);
+
+    --rc-heading: #f5f5f5;
+    --rc-subheading: #e8e8e8;
+    --rc-body: #d4d4d4;
+    --rc-meta: #a3a3a3;
+    --rc-meta-muted: #8a8a8a;
+    --rc-card-title: #f5f5f5;
+
+    --rc-primary: #f5f5f5;
+    --rc-primary-hover: #ffffff;
+    --rc-primary-fg: #0a0a0a;
+    --rc-link: #f5f5f5;
+    --rc-focus: rgba(147, 197, 253, 0.55);
+
+    --rc-success: #f5f5f5;
+    --rc-warning: #d4d4d4;
+    --rc-danger: #f5f5f5;
+    --rc-danger-hover: #ffffff;
+
+    --rc-primary-soft: rgba(255, 255, 255, 0.06);
+    --rc-success-soft: rgba(255, 255, 255, 0.05);
+    --rc-warning-soft: rgba(255, 255, 255, 0.04);
+    --rc-danger-soft: rgba(255, 255, 255, 0.03);
+
+    --rc-on-accent: #0a0a0a;
+    --rc-on-accent-muted: rgba(10, 10, 10, 0.72);
+    --rc-brand-bg: #f5f5f5;
+    --rc-brand-fg: #0a0a0a;
+
+    --rc-shadow-inset: rgba(0, 0, 0, 0.40) 0px 1px 2px 0px inset;
+    --rc-shadow-card: rgba(0, 0, 0, 0.40) 0px 1px 5px -4px,
+                      rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
+                      rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+    --rc-shadow-card-hover: rgba(0, 0, 0, 0.48) 0px 2px 8px -2px,
+                            rgba(255, 255, 255, 0.14) 0px 0px 0px 1px,
+                            rgba(0, 0, 0, 0.40) 0px 6px 12px 0px;
+    --rc-shadow-card-alt: rgba(0, 0, 0, 0.40) 0px 1px 5px -4px,
+                           rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+    --rc-shadow-btn-highlight: rgba(0, 0, 0, 0.20) 0px 2px 0px inset;
+    --rc-shadow-ambient: rgba(0, 0, 0, 0.40) 0px 4px 8px 0px;
+    --rc-shadow-topbar: 0px 1px 0px rgba(255, 255, 255, 0.08);
+    --rc-shadow-sidebar: 1px 0px 0px rgba(255, 255, 255, 0.08);
+    --rc-shadow-tooltip: rgba(0, 0, 0, 0.48) 0px 4px 12px -2px,
+                         rgba(255, 255, 255, 0.12) 0px 0px 0px 1px;
+
+    --rc-subject-math:      #818cf8;
+    --rc-subject-physics:   #22d3ee;
+    --rc-subject-chemistry: #fbbf24;
+    --rc-subject-biology:   #34d399;
+    --rc-subject-english:   #a78bfa;
+
+    --rc-overlay: rgba(0, 0, 0, 0.70);
+    --rc-skeleton-highlight: rgba(255, 255, 255, 0.04);
+    --rc-selection: rgba(255, 255, 255, 0.16);
+    --rc-scrollbar: rgba(255, 255, 255, 0.18);
+
+    color-scheme: dark;
+  }
 }
 
 /* ─── Base layer ───────────────────────────────────────────────────────────── */
@@ -109,6 +275,16 @@
     color-scheme: light;
   }
 
+  [data-theme="dark"] body {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body {
+      color-scheme: dark;
+    }
+  }
+
   /* Focus ring — accessible but invisible in pointer interaction */
   :focus-visible {
     outline: 2px solid var(--rc-focus);
@@ -139,20 +315,20 @@
   }
 
   ::selection {
-    background: rgba(34, 42, 53, 0.10);
+    background: var(--rc-selection);
     color: var(--rc-heading);
   }
 
   /* Scrollbar — minimal on supported browsers */
   ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(34, 42, 53, 0.15);
+    background: var(--rc-scrollbar);
     border-radius: 9999px;
   }
 }
@@ -163,20 +339,22 @@
   /* ── Typography ── */
   .rc-display {
     font-family: var(--font-display);
-    font-size: 64px;
+    font-size: clamp(40px, 6vw, 64px);
     font-weight: 600;
     line-height: 1.10;
     letter-spacing: 0px;
     color: var(--rc-heading);
+    text-wrap: balance;
   }
 
   .rc-section-title {
     font-family: var(--font-display);
-    font-size: 48px;
+    font-size: clamp(32px, 4.5vw, 48px);
     font-weight: 600;
     line-height: 1.10;
     letter-spacing: 0px;
     color: var(--rc-heading);
+    text-wrap: balance;
   }
 
   .rc-feature-title {
@@ -193,7 +371,7 @@
     font-size: 24px;
     font-weight: 600;
     line-height: 1.30;
-    letter-spacing: 0px;
+    letter-spacing: 0.2px;
     color: var(--rc-heading);
   }
 
@@ -202,7 +380,7 @@
     font-size: 16px;
     font-weight: 600;
     line-height: 1.10;
-    letter-spacing: 0px;
+    letter-spacing: 0.2px;
     color: var(--rc-heading);
   }
 
@@ -228,7 +406,7 @@
     font-family: var(--font-body);
     font-size: 18px;
     font-weight: 300;
-    line-height: 1.30;
+    line-height: 1.40;
     letter-spacing: -0.2px;
     color: var(--rc-meta);
   }
@@ -237,7 +415,7 @@
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.14;
+    line-height: 1.45;
     letter-spacing: 0px;
     color: var(--rc-meta);
   }
@@ -246,7 +424,7 @@
     font-family: var(--font-body);
     font-size: 12px;
     font-weight: 500;
-    line-height: 1.00;
+    line-height: 1.20;
     letter-spacing: 0px;
     color: var(--rc-meta);
   }
@@ -266,6 +444,17 @@
     font-weight: 600;
     line-height: 1.00;
     letter-spacing: 0px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rc-stat-value {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.00;
+    letter-spacing: 0px;
+    color: var(--rc-heading);
+    font-variant-numeric: tabular-nums;
   }
 
   /* ── Card ── */
@@ -281,10 +470,27 @@
   }
 
   .rc-card-clickable:hover {
-    box-shadow: rgba(19, 19, 22, 0.10) 0px 2px 8px -2px,
-                rgba(34, 42, 53, 0.10) 0px 0px 0px 1px,
-                rgba(34, 42, 53, 0.07) 0px 6px 12px 0px;
+    box-shadow: var(--rc-shadow-card-hover);
     transform: translateY(-1px);
+    will-change: transform;
+  }
+
+  .rc-metric-card {
+    background: color-mix(in srgb, var(--metric-accent) 3%, var(--rc-surface));
+    box-shadow: inset 0 2px 0 var(--metric-accent), var(--rc-shadow-card);
+  }
+
+  .rc-metric-card:hover {
+    box-shadow: inset 0 2px 0 var(--metric-accent), var(--rc-shadow-card-hover);
+  }
+
+  /* ── Structural edges (shadow instead of border) ── */
+  .rc-sidebar-edge {
+    box-shadow: var(--rc-shadow-sidebar);
+  }
+
+  .rc-topbar-edge {
+    box-shadow: var(--rc-shadow-topbar);
   }
 
   /* ── Buttons ── */
@@ -314,15 +520,16 @@
     transform: scale(0.98);
   }
 
-  /* Dark primary — charcoal on white */
+  /* Dark primary — charcoal on white (inverts in dark mode) */
   .rc-btn-primary {
-    background: var(--rc-heading);
-    color: var(--rc-on-accent);
+    background: var(--rc-primary);
+    color: var(--rc-primary-fg);
     box-shadow: var(--rc-shadow-btn-highlight);
   }
 
   .rc-btn-primary:hover {
-    opacity: 0.80;
+    background: var(--rc-primary-hover);
+    opacity: 0.88;
   }
 
   /* Ghost / outline */
@@ -338,17 +545,19 @@
 
   /* Danger */
   .rc-btn-danger {
-    background: #111111;
-    color: var(--rc-on-accent);
+    background: var(--rc-danger);
+    color: var(--rc-primary-fg);
   }
 
   .rc-btn-danger:hover {
-    background: #000000;
+    background: var(--rc-danger-hover);
+    opacity: 0.9;
   }
 
   /* ── Badges ── */
   .rc-badge {
     border-radius: 9999px;
+    min-height: 24px;
     padding: 4px 12px;
     font-size: 12px;
     line-height: 1.50;
@@ -357,36 +566,37 @@
     align-items: center;
     gap: 6px;
     letter-spacing: 0px;
+    white-space: nowrap;
   }
 
   .rc-badge-info {
     background: var(--rc-primary-soft);
     color: var(--rc-heading);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px;
   }
 
   .rc-badge-success {
     background: var(--rc-surface-muted);
     color: var(--rc-subheading);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px;
   }
 
   .rc-badge-warning {
     background: var(--rc-surface-muted);
     color: var(--rc-subheading);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px;
   }
 
   .rc-badge-danger {
     background: var(--rc-surface-muted);
     color: var(--rc-heading);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px;
   }
 
   .rc-badge-muted {
     background: var(--rc-surface-muted);
     color: var(--rc-meta);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px;
   }
 
   /* ── Inputs ── */
@@ -395,7 +605,7 @@
     height: 40px;
     border-radius: 8px;
     background: var(--rc-surface);
-    box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px,
+    box-shadow: var(--rc-ring) 0px 0px 0px 1px,
                 rgba(0, 0, 0, 0.04) 0px 1px 3px 0px;
     padding: 0 12px;
     color: var(--rc-heading);
@@ -413,8 +623,25 @@
 
   .rc-input:focus {
     outline: none;
-    box-shadow: rgba(34, 42, 53, 0.12) 0px 0px 0px 1px,
-                var(--rc-focus) 0px 0px 0px 3px;
+    box-shadow: var(--rc-ring-strong) 0px 0px 0px 1px,
+                var(--rc-focus) 0px 0px 0px 4px,
+                rgba(0, 0, 0, 0.04) 0px 1px 3px 0px;
+  }
+
+  .rc-input[aria-invalid="true"] {
+    box-shadow: var(--rc-heading) 0px 0px 0px 1px,
+                var(--rc-focus) 0px 0px 0px 4px;
+  }
+
+  /* ── Animated meters / charts ── */
+  .rc-progress-fill {
+    transform-origin: left center;
+    animation: rc-progress-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .rc-chart-bar {
+    transform-origin: bottom center;
+    animation: rc-bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* ── Skeleton ── */
@@ -442,9 +669,54 @@
   /* ── Divider ── */
   .rc-divider {
     height: 1px;
-    background: rgba(34, 42, 53, 0.08);
+    background: var(--rc-border);
     border: none;
     margin: 0;
+  }
+
+  /* ── Tooltip (CSS, no extra dependency) ── */
+  .rc-tooltip {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    z-index: 60;
+    transform: translateY(-50%) translateX(-4px);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 6px;
+    background: var(--rc-heading);
+    color: var(--rc-page-bg);
+    padding: 5px 8px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    box-shadow: var(--rc-shadow-tooltip);
+    transition: opacity var(--rc-transition), transform var(--rc-transition);
+  }
+
+  .rc-tooltip-trigger:hover .rc-tooltip,
+  .rc-tooltip-trigger:focus-visible .rc-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* ── Notification dot ── */
+  .rc-notification-dot {
+    position: relative;
+  }
+
+  .rc-notification-dot::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--rc-heading);
+    box-shadow: 0 0 0 2px var(--rc-surface);
   }
 }
 
@@ -471,8 +743,15 @@
 
   /* Section vertical spacing */
   .rc-section {
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .rc-section {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
   }
 
   /* Content container */
@@ -484,12 +763,72 @@
     padding-right: 24px;
   }
 
+  /* Numeric alignment for tabular data */
+  .rc-tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Hatched empty-slot pattern (monochrome) */
+  .rc-hatch {
+    background-color: var(--rc-surface-soft);
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--rc-border) 0px,
+      var(--rc-border) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  /* Nav link underline grows from centre */
+  .rc-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rc-meta);
+    transition: color var(--rc-transition);
+  }
+
+  .rc-nav-link:hover {
+    color: var(--rc-heading);
+  }
+
+  .rc-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--rc-heading);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--rc-transition);
+  }
+
+  .rc-nav-link:hover::after,
+  .rc-nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
   /* Subject colour utilities (data-vis only) */
   .rc-subject-math      { color: var(--rc-subject-math); }
   .rc-subject-physics   { color: var(--rc-subject-physics); }
   .rc-subject-chemistry { color: var(--rc-subject-chemistry); }
   .rc-subject-biology   { color: var(--rc-subject-biology); }
   .rc-subject-english   { color: var(--rc-subject-english); }
+
+  /* Line clamp fallback */
+  .rc-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 /* ─── Keyframes ───────────────────────────────────────────────────────────── */
@@ -511,6 +850,73 @@
 @keyframes rc-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+@keyframes rc-indicator-grow {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 2px;
+    opacity: 1;
+  }
+}
+
+@keyframes rc-progress-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes rc-bar-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes rc-dot {
+  0%, 60%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes rc-sheet-in-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes rc-sheet-out-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+@keyframes rc-sheet-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes rc-sheet-out-right {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes rc-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes rc-overlay-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes rc-hamburger-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+  to   { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 
 /* ─── Reduced-motion overrides ────────────────────────────────────────────── */

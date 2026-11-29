@@ -31,10 +31,30 @@ export const studentDashboardData = {
     cta: 'Ask a Doubt Now',
   },
   stats: [
-    { label: "Today's Classes", value: '04', tone: 'math' as SubjectKey },
-    { label: 'Doubts Asked', value: '12', tone: 'physics' as SubjectKey },
-    { label: 'Attendance', value: '94.2%', tone: 'chemistry' as SubjectKey },
-    { label: 'Pending Homework', value: '02', tone: 'biology' as SubjectKey },
+    {
+      label: "Today's Classes",
+      value: '04',
+      tone: 'math' as SubjectKey,
+      trend: { direction: 'up' as const, value: 1, label: 'vs yesterday' },
+    },
+    {
+      label: 'Doubts Asked',
+      value: '12',
+      tone: 'physics' as SubjectKey,
+      trend: { direction: 'down' as const, value: 3, label: 'vs last week' },
+    },
+    {
+      label: 'Attendance',
+      value: '94.2%',
+      tone: 'chemistry' as SubjectKey,
+      trend: { direction: 'up' as const, value: 1.8, label: 'vs last month' },
+    },
+    {
+      label: 'Pending Homework',
+      value: '02',
+      tone: 'biology' as SubjectKey,
+      trend: { direction: 'down' as const, value: 1, label: 'vs last week' },
+    },
   ],
   todayClasses: [
     {

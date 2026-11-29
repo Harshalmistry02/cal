@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
 
-const badgeVariants = cva('rc-badge', {
+const badgeVariants = cva('rc-badge px-3 py-1 min-h-[24px]', {
   variants: {
     variant: {
       default: 'rc-badge-info',
@@ -25,4 +25,4 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
-export { Badge };
+export { Badge, badgeVariants };

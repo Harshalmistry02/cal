@@ -13,9 +13,10 @@ export default function SubjectPill({ subject, className }: SubjectPillProps) {
   return (
     <Badge
       className={cn(
-        'rounded-[6px] bg-[var(--rc-surface-muted)] text-[var(--rc-heading)] [box-shadow:rgba(34,42,53,0.08)_0px_0px_0px_1px]',
+        'rounded-[6px] bg-[var(--rc-surface-muted)] px-2.5 py-0.5 text-[var(--rc-heading)] [box-shadow:var(--rc-ring)_0px_0px_0px_1px]',
         className,
       )}
+      title={`${meta.label} subject`}
       style={{
         borderLeft: `3px solid ${meta.color}`,
       }}

@@ -7,19 +7,17 @@ interface PageHeaderProps {
 
 export default function PageHeader({ kicker, title, description, actions }: PageHeaderProps) {
   return (
-    <section className='mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between'>
-      <div className='space-y-2'>
-        {kicker ? (
-          <p className='rc-kicker'>{kicker}</p>
-        ) : null}
+    <header className='mb-8 flex animate-[rc-fade-up_0.3s_ease_both] flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between'>
+      <div className='min-w-0'>
+        {kicker ? <p className='rc-kicker mb-1'>{kicker}</p> : null}
         <h1 className='rc-page-title'>{title}</h1>
-        {description ? (
-          <p className='rc-body-text max-w-2xl'>{description}</p>
-        ) : null}
+        {description ? <p className='rc-body-text mt-2 max-w-2xl'>{description}</p> : null}
       </div>
       {actions ? (
-        <div className='flex shrink-0 flex-wrap items-center gap-2'>{actions}</div>
+        <div className='flex w-full shrink-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center md:w-auto [&>*]:w-full sm:[&>*]:w-auto'>
+          {actions}
+        </div>
       ) : null}
-    </section>
+    </header>
   );
 }

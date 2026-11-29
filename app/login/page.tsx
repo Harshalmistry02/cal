@@ -37,11 +37,11 @@ export default function LoginPage() {
   return (
     <main id='main-content' className='min-h-screen bg-[var(--rc-page-bg)]'>
       {/* ── Top bar ──────────────────────────────────────── */}
-      <header className='border-b border-[rgba(34,42,53,0.08)]'>
+      <header className='rc-topbar-edge'>
         <div className='rc-container flex h-[60px] items-center'>
           <Link href={appRoutes.home} className='inline-flex items-center gap-3' aria-label='Back to home'>
             <div
-              className='grid h-9 w-9 place-items-center rounded-[10px] bg-[var(--rc-heading)] text-white'
+              className='grid h-9 w-9 place-items-center rounded-[10px] bg-[var(--rc-brand-bg)] text-[var(--rc-brand-fg)]'
               aria-hidden='true'
             >
               <GraduationCap className='h-4 w-4' />
@@ -61,10 +61,7 @@ export default function LoginPage() {
           <section className='space-y-10'>
             <div className='space-y-5'>
               <span className='rc-badge rc-badge-info'>Private student workspace</span>
-              <h1
-                className='rc-display'
-                style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 64px)' }}
-              >
+              <h1 className='rc-display'>
                 One login for the full academic operating system.
               </h1>
               <p className='rc-body-lg max-w-xl'>

@@ -1,17 +1,11 @@
-import { ArrowRight, CalendarSync, CheckCircle2, Ellipsis, XCircle } from 'lucide-react';
+import { CalendarSync } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { studentTimetableData, subjectMeta, type SubjectKey } from '@/features/student/data/student-resource-data';
+import { studentTimetableData } from '@/features/student/data/student-resource-data';
+import EmptyState from '@/features/student/components/empty-state';
 import PageHeader from '@/features/student/components/page-header';
-import SubjectPill from '@/features/student/components/subject-pill';
+import TimetableGrid, { type TimetableSlot } from '@/features/student/components/timetable-grid';
 import { getStudentPageMetadata, getStudentResource } from '@/features/student/lib/student-content';
-
-function slotStateIndicator(state: string) {
-  if (state === 'completed') return <CheckCircle2 className='h-4 w-4 text-[var(--rc-success)]' />;
-  if (state === 'cancelled') return <XCircle className='h-4 w-4 text-[var(--rc-danger)]' />;
-  if (state === 'live') return <span className='rc-badge rc-badge-success'>Live Now</span>;
-  return <Ellipsis className='h-4 w-4 text-[var(--rc-meta)]' />;
-}
 
 export const metadata = getStudentPageMetadata('timetable');
 
@@ -23,71 +17,30 @@ export default function StudentTimetablePage() {
       <PageHeader
         kicker='Academic Calendar'
         title='Weekly Timetable'
+        description='Review the full week at a glance. Sticky day headers and a live time marker keep the current session in view.'
         actions={
           <Button variant='ghost'>
-            <CalendarSync className='h-4 w-4' />
+            <CalendarSync className='h-4 w-4' aria-hidden='true' />
             Sync to Google Calendar
           </Button>
         }
       />
 
-      <div className='flex flex-wrap gap-2'>
-        {data.days.map((day) => (
-          <Button key={day} variant={day === data.activeDay ? 'default' : 'ghost'}>
-            {day}
-          </Button>
-        ))}
-      </div>
-
       <Card>
-        <CardHeader>
-          <CardTitle>{data.activeDay} Schedule</CardTitle>
+        <CardHeader className='flex flex-row flex-wrap items-center justify-between gap-2'>
+          <CardTitle>Weekly Schedule</CardTitle>
+          <span className='rc-badge rc-badge-info'>{data.activeDay} · Active day</span>
         </CardHeader>
-        <CardContent className='space-y-3'>
-          {data.slots.map((slot) => {
-            if (slot.state === 'break') {
-              return (
-                <div
-                  key={slot.id}
-                  className='rounded-[8px] border border-dashed border-[var(--rc-border)] bg-[var(--rc-surface-soft)] p-3 text-center text-xs font-semibold uppercase tracking-[0.1em] text-[var(--rc-meta)]'
-                >
-                  {slot.title}
-                </div>
-              );
-            }
-
-            const meta = subjectMeta[slot.subject as SubjectKey];
-
-            return (
-              <div
-                key={slot.id}
-                className='rc-transition flex flex-wrap items-start gap-3 rounded-[10px] border border-[var(--rc-border)] bg-[var(--rc-surface-muted)] p-3 hover:border-[var(--rc-primary)]'
-              >
-                <div className='min-w-[84px] text-xs font-semibold text-[var(--rc-meta)]'>{slot.time}</div>
-                <div className='h-12 w-1 rounded-full' style={{ backgroundColor: meta.color }} />
-                <div className='min-w-0 flex-1 space-y-1'>
-                  <div className='flex flex-wrap items-center justify-between gap-2'>
-                    <div className='flex flex-wrap items-center gap-2'>
-                      <SubjectPill subject={slot.subject as SubjectKey} />
-                      {slot.state === 'live' ? <span className='rc-badge rc-badge-success'>Live Session</span> : null}
-                    </div>
-                    {slotStateIndicator(slot.state)}
-                  </div>
-                  <p className='text-sm font-semibold text-[var(--rc-subheading)]'>{slot.title}</p>
-                  <p className='text-xs text-[var(--rc-meta)]'>
-                    {slot.teacher}
-                    {slot.room ? ` - ${slot.room}` : ''}
-                  </p>
-                </div>
-                {slot.state === 'live' ? (
-                  <Button>
-                    Join Class
-                    <ArrowRight className='h-4 w-4' />
-                  </Button>
-                ) : null}
-              </div>
-            );
-          })}
+        <CardContent className='p-4 pt-0 sm:p-5 sm:pt-0'>
+          {data.slots.length === 0 ? (
+            <EmptyState
+              icon={CalendarSync}
+              title='No timetable published'
+              description='Your weekly schedule will appear here once the academic office publishes the next timetable.'
+            />
+          ) : (
+            <TimetableGrid days={data.days} slots={data.slots as TimetableSlot[]} activeDay={data.activeDay} />
+          )}
         </CardContent>
       </Card>
     </div>

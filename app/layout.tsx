@@ -1,17 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
 import { WebVitals } from '@/components/analytics/web-vitals';
 import { absoluteUrl, siteConfig } from '@/lib/site-config';
 import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: true,
-});
 
 const socialImage = absoluteUrl(siteConfig.ogImagePath);
 
@@ -55,9 +46,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light',
-  themeColor: '#ffffff',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 };
+
+const themeInitScript = `(function(){try{var k='educare-theme';var t=window.localStorage.getItem(k);if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -65,11 +61,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en-IN'>
-      <body className={`${inter.variable} font-body`}>
+    <html lang='en-IN' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className='font-body'>
         <a
           href='#main-content'
-          className='sr-only fixed left-4 top-4 z-[100] rounded-[8px] bg-[var(--rc-heading)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only'
+          className='sr-only fixed left-4 top-4 z-[100] rounded-[8px] bg-[var(--rc-brand-bg)] px-4 py-3 text-sm font-semibold text-[var(--rc-brand-fg)] shadow-[var(--rc-shadow-card)] focus:not-sr-only focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rc-page-bg)]'
         >
           Skip to content
         </a>

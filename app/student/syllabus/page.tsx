@@ -3,16 +3,37 @@ import { CheckCircle2, CircleDot, Clock3, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { studentSyllabusData, subjectMeta, type SubjectKey } from '@/features/student/data/student-resource-data';
+import { studentSyllabusData, type SubjectKey } from '@/features/student/data/student-resource-data';
 import PageHeader from '@/features/student/components/page-header';
 import SubjectPill from '@/features/student/components/subject-pill';
 import { getStudentPageMetadata, getStudentResource } from '@/features/student/lib/student-content';
 import { appRoutes } from '@/lib/routes';
 
 function UnitStatusBadge({ status }: { status: string }) {
-  if (status === 'completed') return <span className='rc-badge rc-badge-success'>Completed</span>;
-  if (status === 'in-progress') return <span className='rc-badge rc-badge-warning'>In Progress</span>;
-  return <span className='rc-badge rc-badge-muted'>Not Started</span>;
+  if (status === 'completed') {
+    return (
+      <span className='rc-badge rc-badge-success'>
+        <CheckCircle2 className='h-3 w-3' aria-hidden='true' />
+        Completed
+      </span>
+    );
+  }
+
+  if (status === 'in-progress') {
+    return (
+      <span className='rc-badge rc-badge-warning'>
+        <Clock3 className='h-3 w-3' aria-hidden='true' />
+        In Progress
+      </span>
+    );
+  }
+
+  return (
+    <span className='rc-badge rc-badge-muted'>
+      <CircleDot className='h-3 w-3' aria-hidden='true' />
+      Not Started
+    </span>
+  );
 }
 
 export const metadata = getStudentPageMetadata('syllabus');
@@ -76,15 +97,13 @@ export default function StudentSyllabusPage() {
                       <p className='text-sm text-[var(--rc-body)]'>{topic.title}</p>
                     </div>
                     <span
-                      className='text-xs font-semibold'
-                      style={{
-                        color:
-                          topic.status === 'done'
-                            ? subjectMeta.physics.color
-                            : topic.status === 'learning'
-                              ? subjectMeta.chemistry.color
-                              : 'var(--rc-meta)',
-                      }}
+                      className={
+                        topic.status === 'done'
+                          ? 'text-xs font-semibold text-[var(--rc-heading)]'
+                          : topic.status === 'learning'
+                            ? 'text-xs font-semibold text-[var(--rc-subheading)]'
+                            : 'text-xs font-semibold text-[var(--rc-meta)]'
+                      }
                     >
                       {topic.status === 'done'
                         ? 'Done'

@@ -2,6 +2,7 @@ import { BarChart3, BookOpenText, UserRound } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { studentSubjectsData, subjectMeta } from '@/features/student/data/student-resource-data';
+import EmptyState from '@/features/student/components/empty-state';
 import PageHeader from '@/features/student/components/page-header';
 import SubjectPill from '@/features/student/components/subject-pill';
 import { getStudentPageMetadata, getStudentResource } from '@/features/student/lib/student-content';
@@ -19,8 +20,15 @@ export default function StudentSubjectsPage() {
         description='A unified view of module completion, attendance health, and score trajectory for each subject stream.'
       />
 
-      <section className='grid gap-4 lg:grid-cols-2'>
-        {data.cards.map((item) => (
+      {data.cards.length === 0 ? (
+        <EmptyState
+          icon={BookOpenText}
+          title='No subjects assigned yet'
+          description='Your subject cards will appear here once your academic batch is assigned.'
+        />
+      ) : (
+        <section className='grid gap-4 lg:grid-cols-2'>
+          {data.cards.map((item) => (
           <Card key={item.subject} className='rc-card-clickable'>
             <CardHeader className='space-y-3'>
               <div className='flex items-center justify-between'>
@@ -67,8 +75,9 @@ export default function StudentSubjectsPage() {
               </div>
             </CardContent>
           </Card>
-        ))}
-      </section>
+          ))}
+        </section>
+      )}
     </div>
   );
 }

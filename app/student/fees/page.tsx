@@ -1,4 +1,4 @@
-import { CheckCircle2, CreditCard, Download, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { CheckCircle2, Clock3, CreditCard, Download, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -21,8 +21,21 @@ const currency = new Intl.NumberFormat('en-IN', {
 });
 
 function installmentBadge(status: string) {
-  if (status === 'overdue') return <span className='rc-badge rc-badge-danger'>Overdue</span>;
-  return <span className='rc-badge rc-badge-muted'>Pending</span>;
+  if (status === 'overdue') {
+    return (
+      <span className='rc-badge rc-badge-danger gap-1.5'>
+        <TriangleAlert className='h-3 w-3' aria-hidden='true' />
+        Overdue
+      </span>
+    );
+  }
+
+  return (
+    <span className='rc-badge rc-badge-muted gap-1.5'>
+      <Clock3 className='h-3 w-3' aria-hidden='true' />
+      Pending
+    </span>
+  );
 }
 
 export const metadata = getStudentPageMetadata('fees');
@@ -38,18 +51,21 @@ export default function StudentFeesPage() {
         description='Track installment status, payment history, and secure settlement actions in one place.'
       />
 
-      <Card className='border-[var(--rc-danger)] bg-[var(--rc-danger-soft)]'>
-        <CardContent className='flex flex-wrap items-center gap-3 p-4'>
-          <TriangleAlert className='h-5 w-5 text-[var(--rc-danger)]' />
-          <div className='min-w-0 flex-1'>
-            <p className='text-sm font-semibold text-[var(--rc-danger)]'>Fee Overdue Notice</p>
-            <p className='text-xs text-[var(--rc-body)]'>
-              Installment payment is pending. Please settle before due date to avoid late penalty.
+      <Card className='overflow-hidden'>
+        <CardContent className='flex min-h-[72px] items-stretch gap-0 p-0'>
+          <span className='w-[3px] shrink-0 self-stretch bg-[var(--rc-heading)]' aria-hidden='true' />
+          <div className='flex flex-1 flex-wrap items-center gap-3 p-4'>
+            <TriangleAlert className='h-5 w-5 shrink-0 text-[var(--rc-heading)]' aria-hidden='true' />
+            <div className='min-w-0 flex-1'>
+              <p className='text-sm font-semibold text-[var(--rc-heading)]'>Fee Overdue Notice</p>
+              <p className='text-xs text-[var(--rc-body)]'>
+                Installment payment is pending. Please settle before the due date to avoid a late penalty.
+              </p>
+            </div>
+            <p className='text-sm font-semibold text-[var(--rc-heading)] rc-tabular'>
+              {currency.format(data.overdueAmount)} overdue
             </p>
           </div>
-          <p className='text-sm font-semibold text-[var(--rc-danger)]'>
-            {currency.format(data.overdueAmount)} overdue
-          </p>
         </CardContent>
       </Card>
 
@@ -59,15 +75,19 @@ export default function StudentFeesPage() {
             <CardTitle>Total Course Fee</CardTitle>
           </CardHeader>
           <CardContent className='space-y-4'>
-            <p className='text-4xl font-bold text-[var(--rc-subheading)]'>{currency.format(data.totalFee)}</p>
+            <p className='text-4xl font-bold text-[var(--rc-subheading)] rc-tabular'>{currency.format(data.totalFee)}</p>
             <div className='grid gap-2 md:grid-cols-2'>
               <div className='rounded-[8px] bg-[var(--rc-surface-soft)] p-3'>
-                <p className='text-xs text-[var(--rc-meta)]'>Paid Amount</p>
-                <p className='text-xl font-semibold text-[var(--rc-subheading)]'>{currency.format(data.paidAmount)}</p>
+                <p className='rc-micro'>Paid Amount</p>
+                <p className='mt-1 text-xl font-semibold text-[var(--rc-subheading)] rc-tabular'>
+                  {currency.format(data.paidAmount)}
+                </p>
               </div>
-              <div className='rounded-[8px] bg-[var(--rc-danger-soft)] p-3'>
-                <p className='text-xs text-[var(--rc-meta)]'>Remaining</p>
-                <p className='text-xl font-semibold text-[var(--rc-danger)]'>{currency.format(data.remaining)}</p>
+              <div className='rounded-[8px] bg-[var(--rc-surface-muted)] p-3'>
+                <p className='rc-micro'>Remaining</p>
+                <p className='mt-1 text-xl font-semibold text-[var(--rc-subheading)] rc-tabular'>
+                  {currency.format(data.remaining)}
+                </p>
               </div>
             </div>
           </CardContent>
@@ -79,8 +99,8 @@ export default function StudentFeesPage() {
           </CardHeader>
           <CardContent className='space-y-3'>
             <p className='text-2xl font-bold text-[var(--rc-subheading)]'>{data.nextDueDate}</p>
-            <Progress value={data.completionPercent} indicatorClassName='bg-[var(--rc-success)]' />
-            <p className='text-xs text-[var(--rc-meta)]'>{data.completionPercent}% of total fee collected</p>
+            <Progress value={data.completionPercent} label='Fee completion' />
+            <p className='rc-micro rc-tabular'>{data.completionPercent}% of total fee collected</p>
           </CardContent>
         </Card>
 
@@ -89,12 +109,14 @@ export default function StudentFeesPage() {
             <CardTitle>Payment Security</CardTitle>
           </CardHeader>
           <CardContent className='space-y-3'>
-            <div className='grid h-11 w-11 place-items-center rounded-full bg-[var(--rc-success-soft)] text-[var(--rc-success)]'>
-              <ShieldCheck className='h-5 w-5' />
+            <div className='grid h-11 w-11 place-items-center rounded-full bg-[var(--rc-surface-muted)] text-[var(--rc-heading)]'>
+              <ShieldCheck className='h-5 w-5' aria-hidden='true' />
             </div>
-            <p className='text-sm text-[var(--rc-body)]'>All transactions are encrypted and compliant with PCI-DSS standards.</p>
+            <p className='text-sm text-[var(--rc-body)]'>
+              All transactions are encrypted and compliant with PCI-DSS standards.
+            </p>
             <Button className='w-full'>
-              <CreditCard className='h-4 w-4' />
+              <CreditCard className='h-4 w-4' aria-hidden='true' />
               Pay Now
             </Button>
           </CardContent>
@@ -110,15 +132,17 @@ export default function StudentFeesPage() {
             {data.installments.map((item) => (
               <div
                 key={item.id}
-                className='flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--rc-border)] bg-[var(--rc-surface-soft)] p-3'
+                className='flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-[var(--rc-surface-soft)] p-3 [box-shadow:var(--rc-ring)_0px_0px_0px_1px]'
               >
                 <div>
                   <p className='text-sm font-semibold text-[var(--rc-subheading)]'>{item.label}</p>
-                  <p className='text-xs text-[var(--rc-meta)]'>Due: {item.dueDate}</p>
+                  <p className='rc-micro mt-0.5'>Due: {item.dueDate}</p>
                 </div>
                 <div className='text-right'>
-                  <p className='text-sm font-semibold text-[var(--rc-subheading)]'>{currency.format(item.amount)}</p>
-                  {installmentBadge(item.status)}
+                  <p className='text-sm font-semibold text-[var(--rc-subheading)] rc-tabular'>
+                    {currency.format(item.amount)}
+                  </p>
+                  <div className='mt-1'>{installmentBadge(item.status)}</div>
                 </div>
               </div>
             ))}
@@ -132,7 +156,7 @@ export default function StudentFeesPage() {
           </CardHeader>
           <CardContent className='space-y-3 p-0'>
             <div className='hidden md:block'>
-              <Table>
+              <Table containerClassName='max-h-[340px] overflow-y-auto' ariaLabel='Payment history'>
                 <TableHeader className='sticky top-0 z-10 bg-[var(--rc-surface)]'>
                   <TableRow>
                     <TableHead>Ref / Date</TableHead>
@@ -144,11 +168,11 @@ export default function StudentFeesPage() {
                     <TableRow key={entry.ref}>
                       <TableCell>
                         <p className='text-xs font-semibold text-[var(--rc-subheading)]'>{entry.ref}</p>
-                        <p className='text-xs text-[var(--rc-meta)]'>{entry.date}</p>
+                        <p className='rc-micro mt-0.5'>{entry.date}</p>
                       </TableCell>
                       <TableCell className='text-right'>
-                        <div className='inline-flex items-center gap-1 text-sm font-semibold text-[var(--rc-success)]'>
-                          <CheckCircle2 className='h-3.5 w-3.5' />
+                        <div className='inline-flex items-center gap-1 text-sm font-semibold text-[var(--rc-heading)] rc-tabular'>
+                          <CheckCircle2 className='h-3.5 w-3.5' aria-hidden='true' />
                           {currency.format(entry.amount)}
                         </div>
                       </TableCell>
@@ -160,17 +184,22 @@ export default function StudentFeesPage() {
 
             <div className='space-y-2 p-4 md:hidden'>
               {data.history.map((entry) => (
-                <div key={entry.ref} className='rounded-[8px] border border-[var(--rc-border)] bg-[var(--rc-surface-soft)] p-3'>
+                <div
+                  key={entry.ref}
+                  className='rounded-[8px] bg-[var(--rc-surface-soft)] p-3 [box-shadow:var(--rc-ring)_0px_0px_0px_1px]'
+                >
                   <p className='text-sm font-semibold text-[var(--rc-subheading)]'>{entry.ref}</p>
-                  <p className='text-xs text-[var(--rc-meta)]'>{entry.date}</p>
-                  <p className='mt-1 text-sm font-semibold text-[var(--rc-success)]'>{currency.format(entry.amount)}</p>
+                  <p className='rc-micro mt-0.5'>{entry.date}</p>
+                  <p className='mt-1 text-sm font-semibold text-[var(--rc-heading)] rc-tabular'>
+                    {currency.format(entry.amount)}
+                  </p>
                 </div>
               ))}
             </div>
 
             <div className='p-4'>
               <Button variant='ghost' className='w-full'>
-                <Download className='h-4 w-4' />
+                <Download className='h-4 w-4' aria-hidden='true' />
                 Download Complete Ledger
               </Button>
             </div>

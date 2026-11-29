@@ -1,13 +1,27 @@
-import { BellRing, Megaphone } from 'lucide-react';
+import { BellRing, Megaphone, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { studentNoticesData } from '@/features/student/data/student-resource-data';
 import PageHeader from '@/features/student/components/page-header';
+import EmptyState from '@/features/student/components/empty-state';
 import { getStudentPageMetadata, getStudentResource } from '@/features/student/lib/student-content';
 
 function priorityPill(priority: string) {
-  if (priority === 'high') return <span className='rc-badge rc-badge-warning'>High Priority</span>;
-  return <span className='rc-badge rc-badge-muted'>Normal</span>;
+  if (priority === 'high') {
+    return (
+      <span className='rc-badge rc-badge-warning'>
+        <TriangleAlert className='h-3 w-3' aria-hidden='true' />
+        High Priority
+      </span>
+    );
+  }
+
+  return (
+    <span className='rc-badge rc-badge-muted'>
+      <BellRing className='h-3 w-3' aria-hidden='true' />
+      Normal
+    </span>
+  );
 }
 
 export const metadata = getStudentPageMetadata('notices');
@@ -23,8 +37,15 @@ export default function StudentNoticesPage() {
         description='Stay updated with academic, operational, and resource announcements.'
       />
 
-      <section className='grid gap-4 lg:grid-cols-2'>
-        {data.highlights.map((item) => (
+      {data.highlights.length === 0 ? (
+        <EmptyState
+          icon={Megaphone}
+          title='No highlighted notices'
+          description='Important announcements will appear here when your institution publishes them.'
+        />
+      ) : (
+        <section className='grid gap-4 lg:grid-cols-2'>
+          {data.highlights.map((item) => (
           <Card key={item.id} className='rc-card-clickable'>
             <CardContent className='space-y-2 p-4'>
               <div className='flex items-center justify-between'>
@@ -35,8 +56,9 @@ export default function StudentNoticesPage() {
               <p className='text-sm text-[var(--rc-body)]'>{item.summary}</p>
             </CardContent>
           </Card>
-        ))}
-      </section>
+          ))}
+        </section>
+      )}
 
       <Card>
         <CardHeader className='flex flex-row items-center justify-between'>
@@ -47,7 +69,13 @@ export default function StudentNoticesPage() {
           <Button variant='ghost'>Mark All as Read</Button>
         </CardHeader>
         <CardContent className='space-y-3'>
-          {data.all.map((item) => (
+          {data.all.length === 0 ? (
+            <EmptyState
+              icon={BellRing}
+              title='Your notice feed is clear'
+              description='New announcements will be collected here for quick review.'
+            />
+          ) : data.all.map((item) => (
             <div
               key={item.id}
               className='flex flex-wrap items-start justify-between gap-3 rounded-[10px] border border-[var(--rc-border)] bg-[var(--rc-surface-soft)] p-3'
@@ -60,8 +88,8 @@ export default function StudentNoticesPage() {
               </div>
               <div className='flex items-center gap-2'>
                 {priorityPill(item.priority)}
-                <Button variant='ghost' size='icon'>
-                  <Megaphone className='h-4 w-4' />
+                <Button variant='ghost' size='icon' aria-label={`Open notice: ${item.title}`}>
+                  <Megaphone className='h-4 w-4' aria-hidden='true' />
                   <span className='sr-only'>Open notice</span>
                 </Button>
               </div>

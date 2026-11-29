@@ -3,9 +3,22 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className='relative w-full overflow-auto'>
+interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
+  containerClassName?: string;
+  ariaLabel?: string;
+}
+
+const Table = React.forwardRef<HTMLTableElement, TableProps>(
+  ({ className, containerClassName, ariaLabel = 'Data table', ...props }, ref) => (
+    <div
+      className={cn(
+        'relative w-full max-w-full overflow-auto rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rc-focus)]',
+        containerClassName,
+      )}
+      role='region'
+      aria-label={ariaLabel}
+      tabIndex={0}
+    >
       <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
     </div>
   ),
@@ -13,7 +26,9 @@ const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableE
 Table.displayName = 'Table';
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => <thead ref={ref} className={cn('[&_tr]:border-b', className)} {...props} />,
+  ({ className, ...props }, ref) => (
+    <thead ref={ref} className={cn('[&_tr]:border-b [&_tr]:border-[var(--rc-border)]', className)} {...props} />
+  ),
 );
 TableHeader.displayName = 'TableHeader';
 
@@ -29,7 +44,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        'border-b transition-colors hover:bg-[var(--rc-surface-soft)] data-[state=selected]:bg-[var(--rc-primary-soft)]',
+        'border-b border-[var(--rc-border)] transition-colors duration-150 hover:bg-[var(--rc-surface-muted)] data-[state=selected]:bg-[var(--rc-surface-muted)]',
         className,
       )}
       {...props}
@@ -42,7 +57,11 @@ const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<
   ({ className, ...props }, ref) => (
     <th
       ref={ref}
-      className={cn('h-10 px-4 text-left align-middle text-xs font-semibold text-[var(--rc-meta)]', className)}
+      scope='col'
+      className={cn(
+        'h-10 px-4 text-left align-middle text-xs font-semibold uppercase tracking-[0.06em] text-[var(--rc-meta)]',
+        className,
+      )}
       {...props}
     />
   ),
